@@ -1,6 +1,6 @@
 # Language Rules
 
-Non-mechanical review rules and Ruff blind-spot remainders for typing, data modeling, functions, pattern matching, comprehensions, async code, exceptions, date/time/I/O, paths, testing, security, logging, performance, and suppressions.
+Non-mechanical review rules and Ruff blind-spot remainders for typing, data modelling, functions, pattern matching, comprehensions, async code, exceptions, date/time/I/O, paths, security, logging, performance, and suppressions. Testing rules live in [Testing Rules](testing-rules.md).
 
 ## Model the data
 
@@ -61,7 +61,7 @@ Ruff enforces signature annotations (`ANN`, `ANN401`), `ClassVar` on mutable cla
 
 
   class Reader(Protocol):
-      """Describes the behavior the function needs."""
+      """Describes the behaviour the function needs."""
 
       def read(self) -> bytes: ...
 
@@ -87,7 +87,7 @@ def first_user(users: "Iterable[User]") -> "User | None":
     return next(iter(users), None)
 ```
 
-### Data modeling
+### Data modelling
 
 - **MUST** validate external input once at the boundary, then pass typed data through the rest of the code.
 - **SHOULD** use a dataclass, `TypedDict`, or `NamedTuple` for structured internal data, not a bare `dict` or `tuple`.
@@ -114,7 +114,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True, slots=True)
 class RetryPolicy:
-    """Configures retry behavior for outbound requests."""
+    """Configures retry behaviour for outbound requests."""
 
     max_attempts: int = 3
     """Maximum number of attempts, including the first."""
@@ -301,28 +301,7 @@ def load_good(url: str) -> Record:
 
 ### Testing
 
-- **MUST** keep unit tests isolated from network access, real clocks, unseeded randomness, and execution order by injecting or freezing external dependencies.
-- **MUST NOT** extend `tests/**` or `conftest.py` Ruff ignores to production code; use the `S105`-`S107` test ignores for obvious dummy values only.
-- **SHOULD** name tests `test_<behavior>_<condition>_<expected>`, organize each test as arrange, act, assert verifying one behavior, use framework parameterization (`pytest.mark.parametrize` or `subTest`), use native assertions, assert exception types with `pytest.raises` or `TestCase.assertRaises` (matching messages when part of the contract), and add a failing regression test before fixing a defect when practical.
-
-  ```python
-  from pathlib import Path
-
-  import pytest
-
-
-  @pytest.mark.parametrize(
-      ("value", "expected"),
-      [(0, False), (1, True), (-1, True)],
-  )
-  def test_is_ready_returns_false_only_for_zero(value: int, expected: bool) -> None:
-      assert is_ready(value) is expected
-
-
-  def test_load_config_raises_for_missing_file(tmp_path: Path) -> None:
-      with pytest.raises(FileNotFoundError):
-          load_config(tmp_path / "missing.toml")
-  ```
+Test authoring, anti-slop review rules (mock discipline, independent oracles, assertion quality, determinism, fixture hygiene, async tests), and `tests/**` / `conftest.py` Ruff boundaries are defined in [Testing Rules](testing-rules.md). Keep `S105`-`S108` and `S311` test ignores scoped to tests for obvious dummy values and deterministic test data only.
 
 ### Security and logging
 
@@ -373,13 +352,17 @@ def load_good(url: str) -> Record:
 
 ### Suppressions
 
-- **MUST** include a reason after every coded `# noqa` and type-checker ignore (`PGH003`/`PGH004` verify only the code).
+- **MUST** include a reason for every coded `# noqa` and type-checker ignore (`PGH003`/`PGH004` verify only the code), either after the suppression on the same line or, when line length is constrained, as a standalone `# NOCHECK: <reason>` comment on the line immediately above.
 - **MUST NOT** suppress a security rule (`S*`) without a security review, or treat an inline suppression as a routine exception to a `MUST` rule.
 - **SHOULD** prefer fixing the type, introducing a `Protocol`, or changing shared configuration with a documented reason over adding an inline suppression, and use the project's type-checker syntax with a code and a reason (`# ty:ignore[...]`, `# pyright: ignore[...]`).
 
   ```python
-  # Good: specific code and a reason
+  # Good: specific code and a reason on the same line
   value = parse_legacy(payload)  # type: ignore[arg-type]  # upstream stub is incomplete
+
+  # Good: standalone NOCHECK reason on the preceding line when line length is constrained
+  # NOCHECK: upstream stub omits the overload for raw byte payloads
+  result = legacy_client.parse_raw_payload(request_body, strict=True)  # type: ignore[arg-type]
 
   # Good: a narrow lint suppression with a reason
   print(report)  # noqa: T201  # intentional CLI stdout output

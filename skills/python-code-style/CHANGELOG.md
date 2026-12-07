@@ -5,6 +5,17 @@ All notable changes to the `python-code-style` skill will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-07
+
+### Added
+
+- Dedicated testing reference (`references/testing-rules.md`) defining anti-test-slop review rules across test necessity and signal, independent oracles and strong assertions, mock/fake discipline (`autospec`/`spec_set`, avoiding private-helper patching), isolation and determinism (`tmp_path`, `monkeypatch`, no real sleeps), DAMP fixture and parameterization hygiene, async testing (`AsyncMock`, `CancelledError` propagation), naming/annotations, and `tests/**` / `conftest.py` Ruff blind spots.
+
+### Changed
+
+- Updated `SKILL.md` metadata (`version: "1.1.0"`), trigger description, Ruff test blind-spot summary, and task routing to include `references/testing-rules.md`.
+- Updated `references/language-rules.md` to delegate testing rules to `references/testing-rules.md`, align `S105`-`S108` and `S311` test ignore references, and allow `# NOCHECK: <reason>` on the preceding line for line-length-constrained inline suppressions.
+
 ## [1.0.0] - 2026-11-20
 
 ### Added

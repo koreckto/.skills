@@ -1,11 +1,11 @@
 ---
 name: python-code-style
-description: Writes, reviews, formats, and lints Python 3.11+ code using the shared Ruff template and non-mechanical review rules. Use when writing, reviewing, refactoring, or modernizing Python code, configuring Ruff in pyproject.toml, or checking Python version compatibility.
+description: Writes, reviews, formats, and lints Python 3.11+ code and tests using the shared Ruff template and non-mechanical review rules. Use when writing, reviewing, refactoring, or modernizing Python code or tests, configuring Ruff in pyproject.toml, or checking Python version compatibility.
 compatibility: Requires Python 3.11+ and Ruff. uv is recommended.
 license: MIT
 metadata:
   author: Koreckto
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Python Code Style
@@ -40,13 +40,14 @@ Keep these intentional template choices and Ruff blind spots in mind:
 - `D415` is ignored so non-English docstrings remain valid, leaving terminal punctuation, docstring section layout, summary-only internal exceptions, and public model field docs to review.
 - `TRY003` is ignored so exception messages stay at the `raise` site.
 - `PT009` and `PT027` are ignored globally so `unittest`-style assertions remain valid.
-- `tests/**` and `conftest.py` ignores (`S101`, `S105`-`S108`, `S311`, `ANN`, `ARG`, `D`, `FBT001`, `FBT002`, `TC`) cover obvious dummy test values and fixtures only and must never expand to production code.
+- `tests/**` and `conftest.py` ignores (`S101`, `S105`-`S108`, `S311`, `ANN`, `ARG`, `D`, `FBT001`, `FBT002`, `TC`) cover obvious dummy test values and fixtures only and must never expand to production code; Ruff checks pytest syntax (`PT`) rather than test signal, mock specs, or assertion quality.
 
 ## Routing
 
 | Task | Guide |
 | :--- | :--- |
 | Object terms, module layout, package-boundary imports/exports, naming, formatting remainders, docstrings, comments, code examples | [Style Rules](references/style-rules.md) |
-| Non-mechanical typing, data modeling, `sentinel`, functions, pattern matching, comprehensions, async, exceptions, I/O, paths, tests, security, suppressions | [Language Rules](references/language-rules.md) |
+| Non-mechanical typing, data modelling, `sentinel`, functions, pattern matching, comprehensions, async, exceptions, I/O, paths, security, suppressions | [Language Rules](references/language-rules.md) |
+| Writing or reviewing tests, avoiding test slop, mocks/fakes, assertions, fixtures, async tests, Ruff test boundaries | [Testing Rules](references/testing-rules.md) |
 | Minimum-version detection, Python 3.11-3.15 feature matrix, compatibility patterns | [Version Compatibility](references/version-compatibility.md) |
 | Shared `[tool.ruff*]` ruleset to merge into root `pyproject.toml` | [Ruff Template](assets/pyproject.ruff.toml) |
