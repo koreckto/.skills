@@ -1,0 +1,7 @@
+{
+  "languages": {
+    "TOML": {
+      "language_servers": ["tombi", "!taplo", "..."],
+    },
+  },
+}

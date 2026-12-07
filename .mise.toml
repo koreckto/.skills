@@ -1,0 +1,7 @@
+[settings]
+lockfile = true
+
+[tools]
+cspell            = "latest"
+markdownlint-cli2 = "latest"
+tombi             = "latest"
