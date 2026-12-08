@@ -6,7 +6,14 @@ An [Agent Skills](https://agentskills.io/home) collection for Koreckto projects.
 
 | Skill                                                    | Version | Compatibility                         | Description                                                                                                                                        |
 | :------------------------------------------------------- | :------ | :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`adr-notes`](skills/adr-notes/SKILL.md)                 | 1.0.0   | —                                     | Evaluates, consults, creates, updates, and deletes concise Architecture Decision Records (ADRs) in `.agents/notes/` using a revised MADR template. |
 | [`python-code-style`](skills/python-code-style/SKILL.md) | 1.1.1   | Python 3.11+, Ruff (`uv` recommended) | Shared Python coding standard pairing a strict Ruff template with non-mechanical style, language, testing, and version-compatibility review rules. |
+
+Key resources bundled with `adr-notes`:
+
+- [Skill entry point](skills/adr-notes/SKILL.md) and [changelog](skills/adr-notes/CHANGELOG.md)
+- [ADR template](skills/adr-notes/assets/adr-template.md)
+- Reference guide: [decision guide](skills/adr-notes/references/decision-guide.md)
 
 Key resources bundled with `python-code-style`:
 
