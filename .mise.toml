@@ -2,6 +2,6 @@
 lockfile = true
 
 [tools]
-cspell            = "latest"
-markdownlint-cli2 = "latest"
-tombi             = "latest"
+cspell = "latest"
+rumdl  = "latest"
+tombi  = "latest"

@@ -1,0 +1,13 @@
+[global]
+respect-gitignore = true
+disable           = ["MD013", "MD076"]
+exclude           = [".github"]
+
+[MD003]
+style = "atx"
+
+[MD024]
+siblings-only = true
+
+[MD046]
+style = "fenced"

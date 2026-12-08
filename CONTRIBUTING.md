@@ -6,7 +6,7 @@ Guidelines for adding, updating, and validating skills in this repository.
 
 This repository uses the following tools and conventions for documentation and configuration checks:
 
-- `markdownlint-cli2` for Markdown linting ([`.markdownlint-cli2.jsonc`](.markdownlint-cli2.jsonc))
+- `rumdl` for Markdown linting ([`.rumdl.toml`](.rumdl.toml))
 - `cspell` for British English (`en-GB`) spellchecking ([`.cspell.json`](.cspell.json))
 - `tombi` for TOML formatting and linting ([`.tombi.toml`](.tombi.toml))
 - Editor defaults in [`.editorconfig`](.editorconfig) (`utf-8`, `lf` line endings, final newline)
@@ -103,7 +103,7 @@ Run these checks locally before committing changes:
 - **Markdown** (ATX headings, unique headings across a file, single top-level heading on line 1, no inline HTML, fenced code blocks):
 
   ```bash
-  markdownlint-cli2 "*.md" "skills/**/*.md"
+  rumdl check .
   ```
 
 - **Spelling** (`en-GB`; add genuine technical or project terms to `"words"` in `.cspell.json` rather than adding inline ignore comments):
