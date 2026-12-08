@@ -1,7 +1,18 @@
 {
   "languages": {
-    "TOML": {
-      "language_servers": ["tombi", "!taplo", "..."],
+    "Markdown": {
+      "language_servers": ["rumdl"]
     },
+    "TOML": {
+      "language_servers": ["tombi", "!taplo", "..."]
+    }
   },
+  "lsp": {
+    "rumdl": {
+      "binary": {
+        "path": "rumdl",
+        "arguments": ["server"]
+      }
+    }
+  }
 }
