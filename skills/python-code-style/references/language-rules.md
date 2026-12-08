@@ -2,9 +2,9 @@
 
 Non-mechanical review rules and Ruff blind-spot remainders for typing, data modelling, functions, pattern matching, comprehensions, async code, exceptions, date/time/I/O, paths, security, logging, performance, and suppressions. Testing rules live in [Testing Rules](testing-rules.md).
 
-## Model the data
+## Model the Data
 
-### Type annotations
+### Type Annotations
 
 Ruff enforces signature annotations (`ANN`, `ANN401`), `ClassVar` on mutable class defaults (`RUF012`), `TYPE_CHECKING` import moves (`TC001`-`TC003`), modern union/generic syntax (`UP`), and bans `from __future__ import annotations` (`TID251`). Review these gaps manually:
 
@@ -87,7 +87,7 @@ def first_user(users: "Iterable[User]") -> "User | None":
     return next(iter(users), None)
 ```
 
-### Data modelling
+### Data Modelling
 
 - **MUST** validate external input once at the boundary, then pass typed data through the rest of the code.
 - **SHOULD** use a dataclass, `TypedDict`, or `NamedTuple` for structured internal data, not a bare `dict` or `tuple`.
@@ -132,16 +132,16 @@ class RetryPolicy:
             raise ValueError(msg)
 ```
 
-## Write the logic
+## Write the Logic
 
-### Functions and parameters
+### Functions and Parameters
 
 - **SHOULD** keep each function at one level of abstraction (extract helpers instead of nesting deeply), return results instead of mutating arguments, and keep I/O at boundaries.
 - **SHOULD** make optional parameters keyword-only when several are optional, avoid positional booleans at call sites where clarity suffers (`FBT003` is not enabled), and introduce a `dataclass`, `TypedDict`, or `NamedTuple` parameter object when parameters form a cohesive group or no longer fit on one line.
 - **SHOULD** use `nonlocal` only for closure-local state.
 - **SHOULD NOT** hide a public API signature behind `**kwargs` (decorators and narrow forwarding wrappers exempt).
 
-### Pattern matching
+### Pattern Matching
 
 - **MUST NOT** use a bare name as a `case` pattern to compare against a constant; a bare name is a capture pattern and matches every value, so use a literal, a dotted name (`Color.RED`), an enum member, or a guard.
 
@@ -179,7 +179,7 @@ else:
     raise TypeError(type(event))
 ```
 
-### Comprehensions and iteration
+### Comprehensions and Iteration
 
 - **SHOULD** keep a comprehension to one `for` and at most one `if`.
 
@@ -207,9 +207,9 @@ else:
   names = [u.name for g in groups if g.is_active for u in g.users]
   ```
 
-## Handle runtime
+## Handle Runtime
 
-### Async and concurrency
+### Async and Concurrency
 
 - **MUST** keep custom blocking I/O and CPU-bound work out of `async def` by offloading with `asyncio.to_thread` or an executor (`ASYNC` flags only known stdlib, Trio, and AnyIO calls).
 
@@ -274,7 +274,7 @@ def load_good(url: str) -> Record:
         return save_to_db(parsed)
 ```
 
-### Date, time, and I/O
+### Date, Time, and I/O
 
 - **MUST** pass `encoding=` explicitly for text I/O when the minimum Python version is below 3.15.
 
@@ -297,13 +297,13 @@ def load_good(url: str) -> Record:
 - **SHOULD** use `resolve()` when a path must be canonical for comparison, deduplication, or a cache key, or when a symlink target is required (pass `strict=True` when the path must exist).
 - **SHOULD NOT** compose a path with string concatenation or an f-string that embeds a separator, or use `absolute()` to obtain a canonical path (it does not expand `~`, collapse `..`, or resolve symlinks; use it only when preserving the path as written is required).
 
-## Verify and secure
+## Verify and Secure
 
 ### Testing
 
 Test authoring, anti-slop review rules (mock discipline, independent oracles, assertion quality, determinism, fixture hygiene, async tests), and `tests/**` / `conftest.py` Ruff boundaries are defined in [Testing Rules](testing-rules.md). Keep `S105`-`S108` and `S311` test ignores scoped to tests for obvious dummy values and deterministic test data only.
 
-### Security and logging
+### Security and Logging
 
 - **MUST** keep secrets, credentials, tokens, API keys, and personal data out of code, tests, logs, and exception messages (`S105`-`S107` only match password-named identifiers).
 - **MUST** keep an externally supplied path under its base directory before using it to access the filesystem; an absolute value replaces the base and `..` escapes it, so resolve both the base and the candidate and require `is_relative_to()`.

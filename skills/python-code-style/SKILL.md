@@ -5,7 +5,7 @@ compatibility: Requires Python 3.11+ and Ruff. uv is recommended.
 license: MIT
 metadata:
   author: Koreckto
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Python Code Style

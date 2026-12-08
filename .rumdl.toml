@@ -1,6 +1,7 @@
 [global]
 respect-gitignore = true
 disable           = ["MD013", "MD076"]
+extend-enable     = ["MD063"]
 exclude           = [".github"]
 
 [MD003]
@@ -11,3 +12,44 @@ siblings-only = true
 
 [MD046]
 style = "fenced"
+
+[MD063]
+style                = "title-case"
+min-level            = 1
+max-level            = 3
+lowercase-words      = [
+  "a",
+  "an",
+  "and",
+  "as",
+  "at",
+  "but",
+  "by",
+  "for",
+  "in",
+  "nor",
+  "of",
+  "on",
+  "or",
+  "so",
+  "the",
+  "to",
+  "up",
+  "via",
+  "vs",
+  "vs.",
+  "yet"
+]
+ignore-words         = [
+  "Python",
+  "Ruff",
+  "Claude",
+  "OpenCode",
+  "GitHub",
+  "I/O",
+  ".skills"
+]
+preserve-cased-words = true
+
+[per-file-ignores]
+"skills/adr-notes/assets/adr-template.md" = ["MD063"]

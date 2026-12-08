@@ -2,7 +2,7 @@
 
 Terms, non-mechanical layout, package-boundary imports and exports, naming, formatting remainders, docstrings, comments, and code examples. Import sorting, unused/wildcard imports, builtin shadowing, `ruff format`, and commented-out code are handled by Ruff.
 
-## Terms: internal and public objects
+## Terms: Internal and Public Objects
 
 An *internal object* is a named Python object whose name begins with a leading underscore and is not a dunder name, relative to the scope that contains it (a package, module, class, or function). A *public object* is any object that is not internal relative to the referencing scope. A dunder name begins and ends with two underscores, such as `__init__`, `__all__`, and `__name__`; a dunder name is itself a public object, though an internal package in the path can still make the reference internal.
 
@@ -16,9 +16,9 @@ The classification is relative to the referencing scope. The package root is the
 
 These terms classify names and references; [Naming](#naming) decides when an object should be internal, and [Public API and exports](#public-api-and-exports) decides which public objects external consumers may import directly.
 
-## Organize the module
+## Organize the Module
 
-### Module and package layout
+### Module and Package Layout
 
 - **MUST** keep import time free of I/O, network calls, global state mutation, and business logic. Isolate framework-required import registration in a dedicated module and document why.
 - **SHOULD** keep module-level code to imports, definitions, constants, type aliases, and the `if __name__ == "__main__":` guard.
@@ -115,7 +115,7 @@ if __name__ == "__main__":
   class Path(Path): ...
   ```
 
-### Public API and exports
+### Public API and Exports
 
 For these rules, the target package is the nearest first-party package boundary that owns the defining module: the containing package for a module, or the package itself for a definition in an `__init__.py`. A module is inside a target package when that package is its containing package or an ancestor package; a subpackage is a separate target package for its own members, so a parent or sibling package is outside that subpackage. A re-export does not change the defining module. When the rule requires the target package's `__init__.py` re-export, the name must be re-exported there; importing a submodule through the package namespace does not satisfy the rule. The rules apply to runtime and `TYPE_CHECKING` imports in production code; unit tests may import the defining module or internal object under test directly. The package `__init__.py` may import defining modules to build its re-exports.
 
@@ -143,7 +143,7 @@ from myapp.models.user import User  # Good: public object relative to myapp.api.
 from myapp._internal import Token  # Good: target-package facade
 ```
 
-## Name and format
+## Name and Format
 
 ### Naming
 
@@ -209,7 +209,7 @@ Ruff checks only `N818` (`Error` suffix on `Exception` subclasses) and builtin s
 
 - **SHOULD NOT** use `__name` for privacy (double underscores trigger name mangling); **MAY** use `_` for an intentionally unused value.
 
-### Formatting and line structure
+### Formatting and Line Structure
 
 - **SHOULD** use a single blank line between major phases in a long function body (roughly 20 lines or more), keeping short functions compact and treating a single call or data structure spanning multiple lines as one phase.
 
@@ -233,7 +233,7 @@ Ruff checks only `N818` (`Error` suffix on `Exception` subclasses) and builtin s
 - **SHOULD** use f-strings for interpolation outside logging calls (logging calls use lazy formatting instead).
 - **SHOULD NOT** run Black, isort, or another formatter alongside `ruff format`, and **MAY** use implicit string concatenation for long messages with aligned fragments.
 
-## Document and exemplify
+## Document and Exemplify
 
 ### Docstrings
 
@@ -294,7 +294,7 @@ response = client.submit_job(payload)
 response = client.submit_job(payload)  # TODO: handle errors
 ```
 
-### Code examples
+### Code Examples
 
 - **MUST NOT** include realistic secrets or personal data in an example; use placeholders such as `<token>` or `REDACTED`.
 - **SHOULD** apply the same standards to example code as to production code (except where intentionally illustrating a violation), keeping each example minimal, focused, and complete enough to understand or elided with `...`.

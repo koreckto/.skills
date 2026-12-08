@@ -28,6 +28,25 @@ All skills follow the [Agent Skills specification](https://agentskills.io/specif
 - **Progressive disclosure**: Keep `SKILL.md` concise (under 500 lines) as the entry point and task routing guide. Place detailed rules in `references/`, templates or static files in `assets/`, and executable helpers in `scripts/`, keeping relative file references one level deep from `SKILL.md`.
 - **Per-skill changelog and licence**: Maintain a `CHANGELOG.md` based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html), alongside a `LICENSE` file in the skill directory.
 
+## Documentation Style
+
+Use title case for H1–H3 headings and sentence case for H4–H6 headings. Table headers use sentence case.
+
+- **Title case**: capitalize major words; keep articles, coordinating conjunctions, and the short prepositions listed in [`.rumdl.toml`](.rumdl.toml) lowercase. Capitalize both parts of hyphenated compounds (for example, `Neutral and Follow-Ups`) and the first word after a colon (for example, `Terms: Internal and Public Objects`).
+- **Sentence case**: capitalize the first word and proper nouns only.
+- Keep official product names, acronyms, code identifiers, paths, and commands exactly as they appear. Titles of external works keep their original capitalization.
+- Do not end headings with a period. Question marks are fine for question headings.
+- Add genuine exceptions to `ignore-words` in [`.rumdl.toml`](.rumdl.toml) instead of disabling MD063. `# .skills` and the ADR template are existing exceptions.
+- `MD063` checks H1–H3 automatically. H4–H6 sentence case is reviewed manually for now; add an MD063-only sentence-case pass when the first H4 heading is added.
+
+Examples:
+
+- `## Available Skills`
+- `### Installing a Pinned Version`
+- `### Date, Time, and I/O`
+- `### Neutral and Follow-Ups`
+- `#### Verify real behaviour`
+
 ## Adding a New Skill
 
 1. Create `skills/<skill-name>/` with `SKILL.md`, `CHANGELOG.md` (initial release `1.0.0`), `LICENSE`, and any `references/`, `assets/`, or `scripts/` directories.
@@ -50,7 +69,7 @@ All skills follow the [Agent Skills specification](https://agentskills.io/specif
 
 Each skill is versioned independently. The version in `SKILL.md` `metadata.version`, the matching entry in the skill's `CHANGELOG.md`, and the version in the README table are the source of truth. Git tags are only a pinning mechanism.
 
-### Tag format
+### Tag Format
 
 Use one annotated tag per skill version:
 
@@ -59,7 +78,7 @@ Use one annotated tag per skill version:
 
 The `<skill-name>` must match the directory name and the `name` field in `SKILL.md`. Do not create repository-wide `vX.Y.Z` tags or GitHub Releases; `gh skill` resolves the latest repository release rather than a skill tag, so a repository-level release would not represent an individual skill version.
 
-### Version consistency
+### Version Consistency
 
 Before tagging, all of the following must match the tag version:
 
@@ -69,7 +88,7 @@ Before tagging, all of the following must match the tag version:
 
 Bump the version using the existing SemVer rules: `MAJOR` for incompatible or breaking changes to rules, behaviour, or prerequisites; `MINOR` for backwards-compatible additions; `PATCH` for clarifications, typo fixes, and non-breaking refinements. Pre-release versions are for validation only; a final release must not reuse a published version.
 
-### Creating a tag
+### Creating a Tag
 
 Tag the final commit on `master` whose tree contains the version bump, changelog entry, and README update:
 
@@ -85,7 +104,7 @@ git push origin python-code-style/v1.1.0
 - Push only the tag being released; do not use `git push --tags`.
 - Tags are immutable once pushed. Do not move, delete, or force-push a tag; publish a new `PATCH` version instead.
 
-### Installing a pinned version
+### Installing a Pinned Version
 
 This repository does not publish GitHub Releases. Without an explicit version, `gh skill` and `npx skills` install and update from the default branch. Pin a tag when a fixed snapshot is required:
 
@@ -100,11 +119,13 @@ Each skill has its own tag namespace, so tags for different skills can coexist a
 
 Run these checks locally before committing changes:
 
-- **Markdown** (ATX headings, unique headings across a file, single top-level heading on line 1, no inline HTML, fenced code blocks):
+- **Markdown** (ATX headings, unique headings across a file, single top-level heading on line 1, no inline HTML, fenced code blocks, H1–H3 title case):
 
   ```bash
   rumdl check .
   ```
+
+  `MD013` (line length) and `MD076` (list item spacing) are disabled in `.rumdl.toml` to match the repository's existing policy.
 
 - **Spelling** (`en-GB`; add genuine technical or project terms to `"words"` in `.cspell.json` rather than adding inline ignore comments):
 

@@ -2,9 +2,9 @@
 
 Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suites covering test signal, independent oracles, mock discipline, isolation, fixtures, async tests, naming, and Ruff test boundaries. Surface pytest style (`PT`), broad raises (`B017`), `print` calls (`T20`), and commented-out code (`ERA001`) are handled by Ruff.
 
-## Verify real behaviour
+## Verify Real Behaviour
 
-### Test necessity and signal
+### Test Necessity and Signal
 
 - **MUST NOT** write tautological or vacuous tests: assertions checking only `is not None`, `isinstance(...)`, or `len(...) >= 0`, smoke calls asserting only "did not raise", tests proving a mock returns what the test just configured, or tests verifying Python, standard-library, or third-party guarantees (such as `@dataclass` field storage or `Enum` member values) without project logic.
 - **MUST NOT** weaken, guard with `if` or `try`, mark `@pytest.mark.xfail`, or rewrite existing assertions solely to make a failing test pass after a code change without verifying whether the specification or the implementation is wrong.
@@ -40,7 +40,7 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
       assert policy.max_attempts == 2
   ```
 
-### Independent oracles and strong assertions
+### Independent Oracles and Strong Assertions
 
 - **MUST NOT** compute `expected` by duplicating the production formula, regex, branching logic, or helper under test; derive expected values from independent domain examples, hand-calculated cases, round-trip or algebraic invariants, or reference outputs.
 - **MUST NOT** place assertions solely inside conditional branches (`if result:`) or unverified loops (`for item in items:`) where an empty or falsy result passes silently without executing any check.
@@ -69,7 +69,7 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
           assert item.sku
   ```
 
-### Mock and fake discipline
+### Mock and Fake Discipline
 
 - **MUST** restrict mocks and patches to true external or non-deterministic boundaries (outbound HTTP/RPC clients, clocks, randomness, OS/process calls); **MUST NOT** mock the unit under test, pure domain functions, value objects, in-memory collections, or fast deterministic internal collaborators.
 - **MUST** constrain `unittest.mock` objects to the real interface using `autospec=True` or `spec_set=` (or type-checked `Protocol` fakes) so renamed methods, wrong signatures, and assertion typos fail loudly instead of passing on arbitrary attributes.
@@ -110,9 +110,9 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
       fake_build.assert_called_once()
   ```
 
-## Isolate and stabilize
+## Isolate and Stabilize
 
-### Isolation and determinism
+### Isolation and Determinism
 
 - **MUST** keep unit tests isolated from network access, real wall clocks, unseeded randomness, ambient `os.environ` or working directory mutations, and execution order by injecting dependencies, freezing clocks, seeding `random.Random(...)`, or scoping overrides with `monkeypatch`.
 - **MUST** use `tmp_path` or `tempfile.TemporaryDirectory` for real filesystem tests (`S108` is ignored in `tests/**` only for inert dummy path strings, not writing files to `/tmp`).
@@ -149,7 +149,7 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
       assert out_path.exists()
   ```
 
-### Fixtures, factories, and parameterization
+### Fixtures, Factories, and Parameterization
 
 - **SHOULD** favour locally readable Arrange steps (DAMP over over-DRY): avoid hiding assertion-critical inputs inside multi-hop `conftest.py` fixture chains or "god factories" whose implicit defaults tests rely on silently; pass explicit overrides at the call site for every field tied to the assertion.
 - **SHOULD** restrict `autouse=True` fixtures to cross-cutting safety guards (blocking outbound sockets, resetting shared global registries, isolating environment variables), never to silently preload domain records; use `@pytest.mark.usefixtures(...)` for side-effect-only fixtures instead of unused parameters (`ARG` is ignored in `tests/**`, so watch for dead parameters in test helpers and fakes too).
@@ -196,7 +196,7 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
           assert parse_limit(raw_limit) == expected
   ```
 
-### Async testing
+### Async Testing
 
 - **MUST** use `AsyncMock` (with `spec_set=` or `autospec=True`) or `async def` fakes for coroutine collaborators; never substitute a synchronous `MagicMock` for an async callable or ignore unawaited-coroutine warnings.
 - **SHOULD** verify `asyncio.CancelledError` propagation, `asyncio.timeout` bounds, and `async with` or `TaskGroup` cleanup on async failure paths without relying on real wall-clock sleeps.
@@ -219,9 +219,9 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
       client.get.assert_awaited_once_with("u_1")
   ```
 
-## Structure and document tests
+## Structure and Document Tests
 
-### Naming, layout, and annotations
+### Naming, Layout, and Annotations
 
 - **SHOULD** name tests `test_<behaviour>_<condition>_<expected>` so failures explain what broke from the test ID alone, structure each test as Arrange–Act–Assert verifying one behaviour, and omit `# Arrange` / `# Act` / `# Assert` narration comments or docstrings that merely restate the test name.
 - **MAY** omit parameter and return type annotations on individual test functions and simple fixture parameters (`ANN` is ignored in `tests/**`), while **SHOULD** annotate shared test helpers, fake classes, and typed fixtures so static checkers catch contract drift.
@@ -259,7 +259,7 @@ def test_archive_note_rejects_path_traversal(tmp_path: Path) -> None:
     assert list(tmp_path.iterdir()) == []
 ```
 
-### Ruff test boundary
+### Ruff Test Boundary
 
 - **MUST NOT** expand `tests/**` or `conftest.py` Ruff ignores (`S101`, `S105`–`S108`, `S311`, `ANN`, `ARG`, `D`, `FBT001`, `FBT002`, `TC`) to production code, and use `S105`–`S107` and `S311` only for obvious dummy credentials and deterministic test data.
 - **MUST** apply the same inline suppression discipline in tests as in production code ([Language Rules](language-rules.md#suppressions)): coded suppression with a specific reason (`# noqa: <CODE>  # <reason>` or `# NOCHECK: <reason>`).

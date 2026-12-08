@@ -6,7 +6,7 @@ An [Agent Skills](https://agentskills.io/home) collection for Koreckto projects.
 
 | Skill                                                    | Version | Compatibility                         | Description                                                                                                                                        |
 | :------------------------------------------------------- | :------ | :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`python-code-style`](skills/python-code-style/SKILL.md) | 1.1.0   | Python 3.11+, Ruff (`uv` recommended) | Shared Python coding standard pairing a strict Ruff template with non-mechanical style, language, testing, and version-compatibility review rules. |
+| [`python-code-style`](skills/python-code-style/SKILL.md) | 1.1.1   | Python 3.11+, Ruff (`uv` recommended) | Shared Python coding standard pairing a strict Ruff template with non-mechanical style, language, testing, and version-compatibility review rules. |
 
 Key resources bundled with `python-code-style`:
 
