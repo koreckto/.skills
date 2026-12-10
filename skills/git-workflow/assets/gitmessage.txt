@@ -1,0 +1,29 @@
+# <type>(<optional scope>): <imperative lowercase summary, max 50 chars>
+# |<----  Prefer <= 50 characters  ---->|<-- Hard limit 72 -->|
+
+# Optional body (add only when the subject alone is not sufficient):
+# Keep it brief; prefer concise clauses explaining why (e.g. "to avoid ...").
+# Wrap prose around 72 characters; short bullet points are welcome.
+
+# BREAKING CHANGE: <describe breaking impact and migration steps>
+# Refs: #<issue-number>
+# Assisted-by: <agent> (model: <model>, supervised|autonomous)
+#
+# Types:
+#   feat     New user-facing capability or behaviour
+#   fix      Defect correction
+#   docs     Documentation changes only
+#   refactor Internal restructuring without behaviour change
+#   test     Adding or updating tests only
+#   perf     Performance improvement without behaviour change
+#   build    Build system or dependency changes
+#   ci       CI/CD pipeline or workflow configuration
+#   chore    Maintenance tasks that do not modify src or test logic
+#   style    Formatting or whitespace changes with no semantic impact
+#   revert   Reverts a previous commit (reference reverted SHA in body)
+#
+# Reminders:
+# - Keep commits atomic (one logical change per commit).
+# - Use imperative mood ("add", "fix", "remove"), no trailing period.
+# - Omit Assisted-by for trivial edits unless the repository policy requires it.
+# - Remove unused sections; lines starting with '#' are ignored by Git.
