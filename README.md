@@ -7,6 +7,7 @@ An [Agent Skills](https://agentskills.io/home) collection for Koreckto projects.
 | Skill                                                    | Version | Compatibility                         | Description                                                                                                                                        |
 | :------------------------------------------------------- | :------ | :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`adr-notes`](skills/adr-notes/SKILL.md)                 | 1.0.0   | —                                     | Evaluates, consults, creates, updates, and deletes concise Architecture Decision Records (ADRs) in `.agents/notes/` using a revised MADR template. |
+| [`git-workflow`](skills/git-workflow/SKILL.md)           | 1.0.0   | Git 2.32+ (`gh` optional)             | Linear-history Git standard and GitHub workflow covering Conventional Commits, safe sync, annotated SemVer tags, worktrees, structured issues and pull requests, two-mode agent autonomy, and strict guardrails. |
 | [`python-code-style`](skills/python-code-style/SKILL.md) | 1.1.2   | Python 3.11+, Ruff (`uv` recommended) | Shared Python coding standard pairing a strict Ruff template with non-mechanical style, language, testing, and version-compatibility review rules. |
 
 Key resources bundled with `adr-notes`:
@@ -14,6 +15,14 @@ Key resources bundled with `adr-notes`:
 - [Skill entry point](skills/adr-notes/SKILL.md) and [changelog](skills/adr-notes/CHANGELOG.md)
 - [ADR template](skills/adr-notes/assets/adr-template.md)
 - Reference guide: [decision guide](skills/adr-notes/references/decision-guide.md)
+
+Key resources bundled with `git-workflow`:
+
+- [Skill entry point](skills/git-workflow/SKILL.md) and [changelog](skills/git-workflow/CHANGELOG.md)
+- Git Core template: [commit message template](skills/git-workflow/assets/gitmessage.txt)
+- Git Core reference guides: [safety and guardrails](skills/git-workflow/references/safety-and-guardrails.md), [commit conventions](skills/git-workflow/references/commit-conventions.md), [branching and sync](skills/git-workflow/references/branching-and-sync.md), [tagging and releases](skills/git-workflow/references/tagging-and-releases.md), and [Git worktrees](skills/git-workflow/references/worktrees.md)
+- GitHub starter templates: [pull request template](skills/git-workflow/assets/pull-request-template.md), [bug report issue template](skills/git-workflow/assets/issue-bug-report.md), and [feature request issue template](skills/git-workflow/assets/issue-feature-request.md)
+- GitHub reference guide: [GitHub workflow](skills/git-workflow/references/github-workflow.md)
 
 Key resources bundled with `python-code-style`:
 

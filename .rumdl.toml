@@ -47,9 +47,13 @@ ignore-words         = [
   "OpenCode",
   "GitHub",
   "I/O",
-  ".skills"
+  ".skills",
+  "Always-On"
 ]
 preserve-cased-words = true
 
 [per-file-ignores]
-"skills/adr-notes/assets/adr-template.md" = ["MD063"]
+"skills/adr-notes/assets/adr-template.md"             = ["MD063"]
+"skills/git-workflow/assets/issue-bug-report.md"      = ["MD041"]
+"skills/git-workflow/assets/issue-feature-request.md" = ["MD041"]
+"skills/git-workflow/assets/pull-request-template.md" = ["MD041"]
