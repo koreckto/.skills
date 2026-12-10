@@ -1,1 +1,11 @@
+# Rumdl
 .rumdl_cache/
+
+# mise local overrides
+mise.local.toml
+.mise.local.toml
+mise.*.local.toml
+.mise.*.local.toml
+
+# Local agent plans
+.agents/plans/**
