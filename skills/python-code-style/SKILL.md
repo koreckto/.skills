@@ -5,7 +5,7 @@ compatibility: Requires Python 3.11+ and Ruff. uv is recommended.
 license: MIT
 metadata:
   author: Koreckto
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Python Code Style
@@ -36,6 +36,7 @@ ruff format --check <path/to/touched_file.py>
 Keep these intentional template choices and Ruff blind spots in mind:
 
 - `TID251` bans `from __future__ import annotations`; quote forward references on Python 3.11-3.13 instead.
+- `TID252` stays off, so relative imports are allowed. Disallowing them takes two edits: add `TID252` to `select` and uncomment `ban-relative-imports = "all"`. Tests then need `TID252` in their `per-file-ignores` entry.
 - Ruff checks import order and placement, not package-boundary import direction (`__init__.py` re-exports vs defining modules).
 - `D415` is ignored so non-English docstrings remain valid, leaving terminal punctuation, docstring section layout, summary-only internal exceptions, and public model field docs to review.
 - `TRY003` is ignored so exception messages stay at the `raise` site.
