@@ -1,6 +1,6 @@
 # Decision Guide
 
-Qualification criteria, explicit-override rules, lifecycle maintenance, naming conventions, and worked examples for writing Architecture Decision Records (ADRs) in `.agents/notes/`.
+Qualification criteria, explicit-override rules, lifecycle maintenance, numbering and gap mitigation, naming conventions, and worked examples for writing Architecture Decision Records (ADRs) in `.agents/notes/`.
 
 ## Qualifying vs. Non-Qualifying Decisions
 
@@ -25,14 +25,23 @@ When a user explicitly asks to record a decision that fails one or more of the t
 ## Lifecycle: Consult, Update, Supersede, Delete
 
 - **Consult before modifying**: Before refactoring module boundaries, changing persistence formats, altering concurrency models, or replacing core dependencies, inspect `.agents/notes/*.md` for governing trade-offs so intentional constraints are not accidentally removed.
-- **Update in place**: When a recorded trade-off remains active but its scope, boundary names, or `Deferred` revisit trigger evolves, edit the existing `.agents/notes/<topic-kebab-case>.md` file in the same change.
-- **Supersede when flipped**: When a competing alternative replaces the previous choice (for example, a `Deferred` trigger fires and the team switches approaches), update or replace the active note in the same change to reflect the new governing premises and alternatives. Follow project `AGENTS.md` if the repository explicitly retains numbered historical ADRs instead.
-- **Delete when obsolete**: When a recorded decision is removed outright (for example, an upstream defect is fixed or a module boundary disappears) and no ongoing trade-off remains to guard against accidental reversal, delete the note in the same change and rely on Git history for archival context.
+- **Update in place**: When a recorded trade-off remains active but its scope, boundary names, or `Deferred` revisit trigger evolves, edit the existing file in the same change and keep its ADR number unchanged.
+- **Supersede when flipped**: When a competing alternative replaces the previous choice (for example, a `Deferred` trigger fires and the team switches approaches), create a new numbered ADR (noting `Supersedes ADR-<NNNN>` in its context or outcome) and delete the superseded note in the same change so the retired ID stays tied to the original decision in Git history while `.agents/notes/` remains lean. Follow project `AGENTS.md` if the repository explicitly retains historical superseded ADRs with status markers instead.
+- **Delete when obsolete**: When a recorded decision is removed outright (for example, an upstream defect is fixed or a module boundary disappears) and no ongoing trade-off remains to guard against accidental reversal, delete the note in the same change, retire its number, and rely on Git history for archival context.
+
+## Numbering and Gap Mitigation
+
+- **Sequential allocation**: Assign 4-digit zero-padded IDs starting at `0001` (expanding naturally beyond `9999` if ever needed). Pick the next ID as `highest assigned ID + 1` across existing `.agents/notes/*.md` files. When working inside a Git repository, **SHOULD** also inspect `.agents/notes/` history (for example, `git log --all --name-only --pretty=format: -- .agents/notes/`) so a recently deleted highest-numbered note is not accidentally reused.
+- **Referencing**: Cite active or historical decisions by ID (for example, `ADR-0001`) in code comments, commit messages, pull requests, and other ADRs.
+- **Accepting gaps to preserve stability**: Deleting obsolete or superseded notes intentionally leaves gaps in `.agents/notes/` (for example, `0001`, `0003`). Treat IDs as permanent identifiers rather than a contiguous count:
+  - **MUST NOT** renumber surviving notes to close gaps, because renumbering silently breaks existing `ADR-<NNNN>` references.
+  - **MUST NOT** reuse a retired number for a new decision, because old references would resolve to an unrelated rationale.
+  - Rely on Git history when an archived decision behind a retired ID needs inspection. If a repository requires zero gaps on disk, override the delete lifecycle in project `AGENTS.md` to retain status-marked or archived files.
 
 ## Naming and Section Rules
 
-- **Filenames**: Save as `.agents/notes/<topic-kebab-case>.md` using lowercase ASCII (`a-z`, `0-9`, single hyphens `-`). Keep one distinct decision per file rather than bundling unrelated choices into one document.
-- **Title (`# ...`)**: State the solved problem and chosen mechanism concisely (for example, `# Coordinate OAuth token refresh via a shared lease lock`).
+- **Filenames**: Save as `.agents/notes/<NNNN>-<topic-kebab-case>.md` using a 4-digit zero-padded ID and lowercase ASCII (`a-z`, `0-9`, single hyphens `-`). Keep one distinct decision per file rather than bundling unrelated choices into one document.
+- **Title (`# ...`)**: Match the filename ID using `# ADR-<NNNN>: <short title>`, stating the solved problem and chosen mechanism concisely (for example, `# ADR-0001: Coordinate OAuth token refresh via a shared lease lock`).
 - **`## Context and Problem Statement`**: Keep to 2-3 sentences and explicitly name the affected modules, components, or boundaries.
 - **`## Considered Alternatives`**:
   - List only viable alternatives that were seriously evaluated against the chosen option; omit out-of-scope ideas.
@@ -48,7 +57,7 @@ When a user explicitly asks to record a decision that fails one or more of the t
 ### Good Example
 
 ```markdown
-# Coordinate OAuth token refresh via a shared lease lock
+# ADR-0001: Coordinate OAuth token refresh via a shared lease lock
 
 ## Context and Problem Statement
 
@@ -83,7 +92,7 @@ Chosen option: "Shared PostgreSQL advisory lease around token refresh", because 
 ### Bad Example (Anti-Patterns)
 
 ```markdown
-# Token Refresh 修复方案 (Non-ASCII prose and vague title)
+# Token Refresh 修复方案 (Missing ADR-NNNN prefix, non-ASCII prose, and vague title)
 
 ## Context and Problem Statement
 
