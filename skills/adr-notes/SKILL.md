@@ -4,7 +4,7 @@ description: Evaluates, consults, creates, updates, and deletes concise numbered
 license: MIT
 metadata:
   author: Koreckto
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # ADR Notes
@@ -38,7 +38,7 @@ Project rules (`AGENTS.md`, `CONTRIBUTING.md`, or a repository standards file) o
 - **MUST NOT** renumber existing ADRs or reuse retired IDs when notes are deleted or superseded (gaps are expected and keep `ADR-<NNNN>` references stable).
 - **MUST** use ASCII characters by default in ADR titles and prose; use non-ASCII only when required by a proper name, quoted source term, or user-facing text.
 - **MUST** describe the problem and context in 2-3 sentences under `## Context and Problem Statement`, making the scope explicit by naming affected modules, components, or boundaries.
-- **MUST** list rejected or postponed alternatives under `## Considered Alternatives`, giving a one-line `Rejected:` reason for each rejected option and using `Deferred: <short reason>; revisit when <trigger>.` only for a viable option intentionally postponed with a concrete revisit trigger; **MUST NOT** list out-of-scope ideas.
+- **MUST** list rejected or postponed alternatives under `## Considered Alternatives` as bold option bullets without a trailing period (`- **<option title>**`), each with a nested bullet giving a one-line `Rejected: <short reason>.` or—only for a viable option intentionally postponed with a concrete revisit trigger—`Deferred: <short reason>; revisit when <trigger>.`; **MUST NOT** list out-of-scope ideas.
 - **MUST** state `Chosen option: "<title>", because <justification>.` in `## Decision Outcome`, explaining why the chosen option won over the considered alternatives without repeating rejected-option reasons.
 - **MUST** describe only the chosen option in `### Pros` and `### Cons`, not the rejected alternatives.
 - **MUST** remove empty sections, and **SHOULD** keep `### Neutral and Follow-Ups` only for genuine neutral consequences or concrete follow-up actions (including an owner or issue when applicable).
