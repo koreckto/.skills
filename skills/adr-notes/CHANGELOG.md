@@ -5,6 +5,13 @@ All notable changes to the `adr-notes` skill will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-14
+
+### Changed
+
+- Reformatted `## Considered Alternatives` across `SKILL.md`, `assets/adr-template.md`, and `references/decision-guide.md` from plain bullets with trailing double-space line breaks to bold option bullets without a trailing period (`- **<option title>**`) and nested `Rejected:` / `Deferred:` reason sub-items ending with a period.
+- Updated the Good and Bad examples in `references/decision-guide.md` to use the new `## Considered Alternatives` structure while keeping the Bad example focused on content anti-patterns.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added

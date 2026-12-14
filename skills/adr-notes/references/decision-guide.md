@@ -45,7 +45,7 @@ When a user explicitly asks to record a decision that fails one or more of the t
 - **`## Context and Problem Statement`**: Keep to 2-3 sentences and explicitly name the affected modules, components, or boundaries.
 - **`## Considered Alternatives`**:
   - List only viable alternatives that were seriously evaluated against the chosen option; omit out-of-scope ideas.
-  - Keep two trailing spaces before the `Rejected:` or `Deferred:` line so Markdown renders a clean line break inside each bullet item.
+  - Format each alternative as a bold option bullet without a trailing period (`- **<option title>**`), followed by a nested bullet beginning with `Rejected:` or `Deferred:` and ending with a period.
   - Use `Deferred:` only for a genuinely viable alternative that is intentionally postponed, and always include a concrete `revisit when <trigger>`.
 - **`## Decision Outcome`**:
   - Open with `Chosen option: "<title of the chosen option>", because <justification>.`, focusing on why the winner beat the alternatives without copying rejected-option lines verbatim.
@@ -65,10 +65,10 @@ Both `api` request handlers and `sync` background jobs share upstream OAuth cred
 
 ## Considered Alternatives
 
-- Refresh per process with local `asyncio.Lock`  
-  Rejected: Prevents concurrent refreshes within one process only, leaving multi-worker races unprotected.
-- Dedicated single-process token daemon  
-  Deferred: Adds an extra deployment unit and health-check surface; revisit when worker count exceeds 20 or cross-region failover is added.
+- **Refresh per process with local `asyncio.Lock`**
+  - Rejected: Prevents concurrent refreshes within one process only, leaving multi-worker races unprotected.
+- **Dedicated single-process token daemon**
+  - Deferred: Adds an extra deployment unit and health-check surface; revisit when worker count exceeds 20 or cross-region failover is added.
 
 ## Decision Outcome
 
@@ -100,12 +100,12 @@ We updated `src/auth/tokens.py` and `tests/test_tokens.py` to fix a bug. (Volati
 
 ## Considered Alternatives
 
-- Local lock  
-  Rejected: Bad. (Missing non-obvious cross-process rationale)
-- Microservice in Rust  
-  Rejected: Out of scope for this repo. (Out-of-scope idea padded into alternatives)
-- Redis cluster  
-  Deferred: Maybe later. (Missing concrete revisit trigger)
+- **Local lock**
+  - Rejected: Bad. (Missing non-obvious cross-process rationale)
+- **Microservice in Rust**
+  - Rejected: Out of scope for this repo. (Out-of-scope idea padded into alternatives)
+- **Redis cluster**
+  - Deferred: Maybe later. (Missing concrete revisit trigger)
 
 ## Decision Outcome
 

@@ -6,10 +6,10 @@
 
 ## Considered Alternatives
 
-- {title of option 1}  
-  Rejected: {short reason it was not chosen}
-- {title of option 2}  
-  Deferred: {short reason}; revisit when {trigger}.
+- **{title of option 1}**
+  - Rejected: {short reason it was not chosen}.
+- **{title of option 2}**
+  - Deferred: {short reason}; revisit when {trigger}.
 
 ## Decision Outcome
 
