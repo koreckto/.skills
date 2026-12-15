@@ -244,7 +244,8 @@ else:
 
 ### Exceptions
 
-- **MUST** log the traceback, re-raise, or return a structured failure at a boundary when catching `Exception` (returning a failure needs `# noqa: BLE001` with a reason, whereas a logged handler must not add it); never swallow exceptions silently (for example catching and returning `None` without handling or explicit `contextlib.suppress`).
+- **MUST** log the traceback, re-raise, or return a structured failure at a boundary when catching `Exception` (returning a failure needs `# noqa: BLE001` with a reason, whereas a logged handler omits it); **MUST NOT** swallow exceptions silently (for example catching and returning `None` without handling or explicit `contextlib.suppress`).
+- **MUST NOT** exit a `finally` block with `return`, `break`, or `continue` on any Python version; doing so silently suppresses an active exception (`B012`, and a `SyntaxWarning` from Python 3.14 under PEP 765).
 - **SHOULD** catch specific exceptions (reserving broad catches for process boundaries), keep `try` blocks minimal around only the raising call (moving validations and early raises outside), raise project-specific exception types across API boundaries rather than leaking raw `KeyError` or `AttributeError`, and keep exception messages at the `raise` site (`TRY003` is ignored).
 
 **Integrated example.**

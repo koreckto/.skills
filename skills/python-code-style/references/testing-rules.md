@@ -152,7 +152,7 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
 ### Fixtures, Factories, and Parameterization
 
 - **SHOULD** favour locally readable Arrange steps (DAMP over over-DRY): avoid hiding assertion-critical inputs inside multi-hop `conftest.py` fixture chains or "god factories" whose implicit defaults tests rely on silently; pass explicit overrides at the call site for every field tied to the assertion.
-- **SHOULD** restrict `autouse=True` fixtures to cross-cutting safety guards (blocking outbound sockets, resetting shared global registries, isolating environment variables), never to silently preload domain records; use `@pytest.mark.usefixtures(...)` for side-effect-only fixtures instead of unused parameters (`ARG` is ignored in `tests/**`, so watch for dead parameters in test helpers and fakes too).
+- **SHOULD** restrict `autouse=True` fixtures to cross-cutting safety guards (blocking outbound sockets, resetting shared global registries, isolating environment variables) and **SHOULD NOT** use them to silently preload domain records; **SHOULD** use `@pytest.mark.usefixtures(...)` for side-effect-only fixtures instead of unused parameters (`ARG` is ignored in `tests/**`, so watch for dead parameters in test helpers and fakes too).
 - **SHOULD** parameterize equivalence classes of one behaviour with `@pytest.mark.parametrize` (or `TestCase.subTest`), supplying explicit `id=` labels when inputs are non-obvious, and avoid mixing unrelated success/failure paths via `if` branches inside a single parametrized test.
 - **SHOULD** keep test helpers plain and branch-free so test code never needs tests of its own.
 
@@ -198,7 +198,7 @@ Non-mechanical anti-slop review rules for `pytest` (primary) and `unittest` suit
 
 ### Async Testing
 
-- **MUST** use `AsyncMock` (with `spec_set=` or `autospec=True`) or `async def` fakes for coroutine collaborators; never substitute a synchronous `MagicMock` for an async callable or ignore unawaited-coroutine warnings.
+- **MUST** use `AsyncMock` (with `spec_set=` or `autospec=True`) or `async def` fakes for coroutine collaborators; **MUST NOT** substitute a synchronous `MagicMock` for an async callable or ignore unawaited-coroutine warnings.
 - **SHOULD** verify `asyncio.CancelledError` propagation, `asyncio.timeout` bounds, and `async with` or `TaskGroup` cleanup on async failure paths without relying on real wall-clock sleeps.
 
   ```python
@@ -261,5 +261,5 @@ def test_archive_note_rejects_path_traversal(tmp_path: Path) -> None:
 
 ### Ruff Test Boundary
 
-- **MUST NOT** expand `tests/**` or `conftest.py` Ruff ignores (`S101`, `S105`–`S108`, `S311`, `ANN`, `ARG`, `D`, `FBT001`, `FBT002`, `TC`) to production code, and use `S105`–`S107` and `S311` only for obvious dummy credentials and deterministic test data.
+- **MUST NOT** expand `tests/**` or `conftest.py` Ruff ignores (`S101`, `S105`–`S108`, `S311`, `ANN`, `ARG`, `D`, `FBT001`, `FBT002`, `TC`) to production code; **MUST** restrict `S105`–`S107` and `S311` to obvious dummy credentials and deterministic test data.
 - **MUST** apply the same inline suppression discipline in tests as in production code ([Language Rules](language-rules.md#suppressions)): coded suppression with a specific reason (`# noqa: <CODE>  # <reason>` or `# NOCHECK: <reason>`).
