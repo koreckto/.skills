@@ -1,6 +1,6 @@
 # Python Version Compatibility
 
-Minimum-version detection, Python 3.11-3.15 feature matrix, and compatibility patterns. Verified on 2026-11-09 against Python release status and CPython What's New documentation.
+Minimum-version detection, Python 3.11-3.15 feature matrix, and compatibility patterns. Verified on 2026-12-15 against Python release status and CPython What's New documentation.
 
 ## Minimum Version and Ruff Target
 
@@ -17,15 +17,15 @@ Prefer `[project] requires-python` so Ruff infers `target-version` automatically
 
 ## Feature Matrix (3.11-3.15)
 
-The table is cumulative; projects may use features from their minimum version row and earlier:
+The table is cumulative: projects may use features from their minimum version row and earlier (rows below the minimum version are unavailable and require compatible alternatives or backports), while items in the last column are deprecated, superseded, or removed from that version onward:
 
-| Minimum version | Ruff target | Key available features | Unavailable (use alternative or backport) |
+| Minimum version | Ruff target | Key available features | Deprecated or superseded |
 | :--- | :--- | :--- | :--- |
-| 3.11 | `py311` | PEP 604 unions, built-in generics, `Self`, `StrEnum`, `TaskGroup`, `tomllib`, `except*`, `datetime.UTC` | PEP 695 generics/type aliases, `override`, `TypeIs`, `ReadOnly`, `warnings.deprecated` |
-| 3.12 | `py312` | PEP 695 syntax (`type X`, `def f[T]`), `typing.override`, `itertools.batched`, `Path.walk`, f-string quote reuse | `TypeIs`, `ReadOnly`, `warnings.deprecated`, `copy.replace`, `Path.full_match` |
-| 3.13 | `py313` | `TypeIs`, `ReadOnly`, `warnings.deprecated`, `copy.replace`, `Path.full_match`, `typing.NoDefault` | t-strings, `annotationlib`, `compression.zstd`, `Path.copy`, `Path.move` |
-| 3.14 | `py314` | PEP 649/749 deferred annotations, t-strings, `annotationlib`, `compression.zstd`, `Path.copy`, `Path.move` | `frozendict`, `sentinel`, `TypeForm`, lazy imports, comprehension unpacking |
-| 3.15 | `py315` | `frozendict`, `sentinel`, `TypeForm`, TypedDict extra items, lazy imports, comprehension unpacking, UTF-8 default encoding | Pass `encoding=` explicitly whenever any supported version is below 3.15 |
+| 3.11 | `py311` | PEP 604 unions, built-in generics, `Self`, `StrEnum`, `TaskGroup`, `tomllib`, `except*`, `datetime.UTC` | `typing.List`/`Dict`/`Tuple`/`Set`, `typing.Union`/`Optional`, `typing` ABC aliases (use `collections.abc`), `datetime.timezone.utc`, `asyncio.coroutine` |
+| 3.12 | `py312` | PEP 695 syntax (`type X`, `def f[T]`), `typing.override`, `itertools.batched`, `Path.walk`, f-string quote reuse | `typing.TypeAlias` and standalone `TypeVar`/`ParamSpec`/`TypeVarTuple` boilerplate, `datetime.utcnow()`/`utcfromtimestamp()`, invalid escape sequences (`SyntaxWarning`), `~bool` |
+| 3.13 | `py313` | `TypeIs`, `ReadOnly`, `warnings.deprecated`, `copy.replace`, `Path.full_match`, `typing.NoDefault` | `TypedDict` keyword syntax (removed), `asyncio.iscoroutinefunction()` (use `inspect.iscoroutinefunction()`), PEP 594 removed stdlib modules |
+| 3.14 | `py314` | PEP 649/749 deferred annotations, t-strings, `annotationlib`, `compression.zstd`, `Path.copy`, `Path.move` | `from __future__ import annotations` (deprecated; banned by `TID251`) and unnecessary quoted forward references, `return`/`break`/`continue` in `finally` (`SyntaxWarning`, PEP 765; banned on all versions), `bool(NotImplemented)`, `asyncio.get_event_loop_policy()` / implicit `get_event_loop()`, `typing.ByteString` (removed) |
+| 3.15 | `py315` | `frozendict`, `sentinel`, `TypeForm`, TypedDict extra items, lazy imports, comprehension unpacking, UTF-8 default encoding | `typing.NamedTuple` keyword syntax & empty `TypedDict("TD")` (removed), `locale.getdefaultlocale()` (removed), `typing_extensions` backports for 3.15 built-ins/typing (`sentinel`, `TypeForm`) |
 
 ## Compatibility Patterns
 

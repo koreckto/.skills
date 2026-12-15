@@ -74,7 +74,7 @@ These terms classify names and references; [Naming](#naming) decides when an obj
       return SLUG_PATTERN.findall(text)
   ```
 
-- **MAY** use a scoped utility module (`utils.py`, `helpers.py`, `_utils.py`, `_helpers.py`, or `common.py`) within a package or subpackage to group small, cohesive shared helpers that do not warrant dedicated modules; do not mechanically reject those module names or fragment a package into single-function files just to avoid them.
+- **MAY** use a scoped utility module (`utils.py`, `helpers.py`, `_utils.py`, `_helpers.py`, or `common.py`) within a package or subpackage to group small, cohesive shared helpers that do not warrant dedicated modules; **SHOULD NOT** mechanically reject those module names or fragment a package into single-function files just to avoid them.
 - **SHOULD NOT** turn a utility module into an unbounded, cross-domain dumping ground that mixes unrelated responsibilities or pulls in heavy cross-layer dependencies; extract a domain-named module only when a cohesive responsibility grows large enough to stand on its own.
 
 **Integrated example.**

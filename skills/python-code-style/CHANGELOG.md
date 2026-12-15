@@ -5,6 +5,17 @@ All notable changes to the `python-code-style` skill will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-12-15
+
+### Added
+
+- Version-independent `MUST NOT` rule in `references/language-rules.md` forbidding `return`, `break`, or `continue` in `finally` blocks (PEP 765 / `B012`).
+
+### Changed
+
+- Replaced the redundant `Unavailable` column in `references/version-compatibility.md` with concise `Deprecated or superseded` entries for Python 3.11–3.15, removed the duplicate `< 3.15` `encoding=` note (already covered in `references/language-rules.md`), and updated the verification date.
+- Normalized five embedded or scope-inverted prohibition clauses in `references/language-rules.md`, `references/style-rules.md`, and `references/testing-rules.md` to use explicit `MUST`, `MUST NOT`, and `SHOULD NOT` keywords.
+
 ## [1.1.2] - 2026-12-10
 
 ### Changed
