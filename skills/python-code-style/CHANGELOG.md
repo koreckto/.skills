@@ -5,6 +5,14 @@ All notable changes to the `python-code-style` skill will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.4] - 2026-12-18
+
+### Changed
+
+- Unified all module-level constants (public and internal `_UPPER_SNAKE_CASE`) at the top of the module after imports in `references/style-rules.md` (keeping import-time dependency order and internal `_` helper placement unchanged), ordering public constants before `_` ones.
+- Added optional domain-based grouping for larger top-level constant blocks (keeping small blocks flat) and permitted short domain label comments under `### Comments`.
+- Clarified function-local versus class-local constant folding (`ClassVar` or immutable containers per `RUF012`) and updated the `# Good` / `# Bad` examples.
+
 ## [1.1.3] - 2026-12-15
 
 ### Added
