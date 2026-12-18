@@ -22,27 +22,48 @@ These terms classify names and references; [Naming](#naming) decides when an obj
 
 - **MUST** keep import time free of I/O, network calls, global state mutation, and business logic. Isolate framework-required import registration in a dedicated module and document why.
 - **SHOULD** keep module-level code to imports, definitions, constants, type aliases, and the `if __name__ == "__main__":` guard.
-- **SHOULD** order top-level members as: module docstring, imports, public or module-wide constants, type aliases, classes, functions, and the entry guard (dependency order wins when a name is evaluated at import time), keeping public members before internal `_` helpers while placing narrowly scoped internal constants and helpers near their callers and keeping dunder methods in their conventional placement.
-- **SHOULD** keep implementation details—such as regexes, lookup mappings, fixed sets, and local thresholds used by only one function, method, or class—in that narrowest local or class scope rather than hoisting them to module level (Python compiles literal `in {...}` and `in (...)` tests as constant `frozenset`/`tuple` bytecode and caches top-level `re` patterns).
+- **SHOULD** order top-level members as: module docstring, imports, constants, type aliases, classes, functions, and the entry guard (dependency order wins when a name is evaluated at import time), keeping public members before internal `_` helpers while placing narrowly scoped internal helpers near their callers and keeping dunder methods in their conventional placement.
+- **SHOULD** keep single-function literals, small sets or tuples (`in {...}` / `in (...)`), and local thresholds in the function body (Python folds literal `in {...}`/`in (...)` tests and caches `re` patterns), and keep single-class constants (regexes, lookup mappings, sets, thresholds) in the class body using immutable containers or `ClassVar` (`RUF012`).
 - **SHOULD** promote a value to a module-level constant only when it is part of the module's public contract, carries independent domain or configuration meaning shared across multiple functions or classes, or avoids non-trivial repeated construction in a measured hot path.
-- **SHOULD** prefix a module-only constant with `_` (`_UPPER_SNAKE_CASE`), and place an internal constant used by only one or two adjacent definitions immediately above its callers rather than hoisting it to the top of the module.
+- **SHOULD** place all module-level constants together at the top after imports (dependency order wins at import time), prefixing module-only constants with `_` (`_UPPER_SNAKE_CASE`) and ordering public constants before `_` ones (across a flat block, or within each group).
+- **MAY** group top-level constants by domain (blank-line separated, optional short comment such as `# Retry limits`) when there are enough across distinct concerns to aid readability; keep small blocks flat.
 
   ```python
   import re
+  from typing import ClassVar, Final
+
+  # Good: constants at the top, grouped by domain (public before `_`)
+  # Retry limits
+  MAX_RETRY_ATTEMPTS: Final[int] = 3
+  _RETRY_BACKOFF_SECONDS: Final[float] = 0.5
+
+  # Slug parsing
+  _SLUG_PATTERN: Final[re.Pattern[str]] = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
-  # Good: single-caller set stays local
+  class SlugFormatter:
+      """Formats slug strings for display."""
+
+      # Good: single-class mapping stays in the class body
+      _REPLACEMENTS: ClassVar[dict[str, str]] = {"_": "-", " ": "-"}
+
+      def format_slug(self, raw: str) -> str:
+          """Returns a lowercased token with underscores and spaces replaced."""
+          normalised = raw.strip().lower()
+          for source, target in self._REPLACEMENTS.items():
+              normalised = normalised.replace(source, target)
+          return normalised
+
+
+  # Good: single-function small set stays local
   def is_supported_scheme(scheme: str) -> bool:
       """Returns whether the URI scheme is supported."""
       return scheme in {"http", "https"}
 
 
-  # Good: shared internal pattern sits right above its callers
-  _SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-
-
+  # Good: multiple callers justify keeping `_SLUG_PATTERN` at module top
   def is_valid_slug(value: str) -> bool:
-      """Returns whether the value is a normalized slug."""
+      """Returns whether the value is a normalised slug."""
       return _SLUG_PATTERN.fullmatch(value) is not None
 
 
@@ -53,10 +74,21 @@ These terms classify names and references; [Naming](#naming) decides when an obj
 
   ```python
   import re
-  
-  # Bad: single-caller or narrowly scoped details hoisted and exposed as public module constants
+
+  # Bad: single-caller set and single-class mapping hoisted to module top
   SUPPORTED_SCHEMES = {"http", "https"}
-  SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+  _REPLACEMENTS = {"_": "-", " ": "-"}
+
+
+  class SlugFormatter:
+      """Formats slug strings for display."""
+
+      def format_slug(self, raw: str) -> str:
+          """Returns a lowercased token with underscores and spaces replaced."""
+          normalised = raw.strip().lower()
+          for source, target in _REPLACEMENTS.items():
+              normalised = normalised.replace(source, target)
+          return normalised
 
 
   def is_supported_scheme(scheme: str) -> bool:
@@ -64,14 +96,18 @@ These terms classify names and references; [Naming](#naming) decides when an obj
       return scheme in SUPPORTED_SCHEMES
 
 
+  # Bad: module-level constant placed mid-module instead of at the top
+  _SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
   def is_valid_slug(value: str) -> bool:
-      """Returns whether the value is a normalized slug."""
-      return SLUG_PATTERN.fullmatch(value) is not None
+      """Returns whether the value is a normalised slug."""
+      return _SLUG_PATTERN.fullmatch(value) is not None
 
 
   def extract_slugs(text: str) -> list[str]:
       """Extracts all slug tokens from the text."""
-      return SLUG_PATTERN.findall(text)
+      return _SLUG_PATTERN.findall(text)
   ```
 
 - **MAY** use a scoped utility module (`utils.py`, `helpers.py`, `_utils.py`, `_helpers.py`, or `common.py`) within a package or subpackage to group small, cohesive shared helpers that do not warrant dedicated modules; **SHOULD NOT** mechanically reject those module names or fragment a package into single-function files just to avoid them.
@@ -274,7 +310,7 @@ def fetch_users(query: str, *, limit: int = 100) -> list[User]:
 
 - **SHOULD** use comments only for non-obvious constraints, trade-offs, upstream defects, and reference links, and **MAY** write comments in the project's language.
 - **SHOULD NOT** narrate what the code does, restate annotations, or leave ownerless `TODO` or `FIXME` markers (include an issue link or an owner).
-- **MAY** use a separator comment with a short noun phrase sparingly to mark distinct logical sections in a long module, keeping it within the line limit.
+- **MAY** use short single-line labels above grouped top-level constants (such as `# Retry limits`), and **MAY** use a separator comment with a short noun phrase sparingly for distinct sections in a long module, within the line limit.
 
   ```python
   # ==================================================================================
