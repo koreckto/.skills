@@ -5,6 +5,19 @@ All notable changes to the `git-workflow` skill will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-29
+
+### Changed
+
+- Replaced the two-mode autonomy design (`Human-Driven` / `SDD Draft-Autonomous`) with orthogonal, blast-radius-based action boundaries (read-only, delegable local reversible writes, confirmation-gated remote/shared/destructive writes, and non-overridable hard guardrails) plus a compact nearest-first precedence rule in `SKILL.md`.
+- Consolidated Git conventions into a single lean guide (`references/git-core.md`) retaining only opinionated and drift-prone rules (commits, AI attribution, hook auto-modify traps, branching, linear sync, worktree placement/stash caveats, and annotated SemVer tagging).
+- Decoupled collaboration workflows from GitHub into a platform-agnostic guide (`references/collaboration.md`) defining clear roles and creation timing for Issue, Draft PR/MR, and Ready PR/MR alongside inline fallback templates.
+
+### Removed
+
+- Removed `assets/` standalone templates (`gitmessage.txt`, `pull-request-template.md`, `issue-bug-report.md`, `issue-feature-request.md`); PR and issue skeletons are now inlined in `references/collaboration.md`.
+- Removed the six verbose reference guides (`safety-and-guardrails.md`, `commit-conventions.md`, `branching-and-sync.md`, `tagging-and-releases.md`, `worktrees.md`, `github-workflow.md`), textbook Git/SemVer/Conventional Commits primers, and SDD/GitHub-specific permission matrices.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added
